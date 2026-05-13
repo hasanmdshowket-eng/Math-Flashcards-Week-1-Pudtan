@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics: Large Numbers Flashcards (Grade 5)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --primary-blue: #003366; --secondary-blue: #00509E; --light-blue: #E6F0FA; --white: #FFFFFF; --text-dark: #1A1A1A; --accent-blue: #4A90E2; }
+        body { font-family: 'Times New Roman', Times, serif; background: linear-gradient(135deg, var(--white) 0%, var(--light-blue) 100%); color: var(--text-dark); line-height: 1.6; min-height: 100vh; padding-top: 80px; }
+        header { position: fixed; top: 0; left: 0; width: 100%; background-color: var(--primary-blue); color: var(--white); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); z-index: 1000; }
+        .header-title { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+        .timer-container { display: flex; align-items: center; background-color: var(--white); color: var(--primary-blue); padding: 8px 20px; border-radius: 30px; font-weight: bold; font-size: 1.2rem; border: 2px solid var(--accent-blue); box-shadow: 0 0 10px rgba(74, 144, 226, 0.5); }
+        .timer-container span { margin-left: 10px; font-variant-numeric: tabular-nums; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        section { background-color: var(--white); border-top: 5px solid var(--secondary-blue); border-radius: 8px; padding: 30px; margin-bottom: 30px; box-shadow: 0 10px 20px rgba(0, 51, 102, 0.08); }
+        h1, h2, h3 { color: var(--primary-blue); margin-bottom: 15px; border-bottom: 1px solid var(--light-blue); padding-bottom: 5px; }
+        h1 { font-size: 2.2rem; text-align: center; border-bottom: none;} h2 { font-size: 1.8rem; }
+        .intro-text { font-size: 1.2rem; color: var(--secondary-blue); font-style: italic; margin-bottom: 20px; text-align: center; }
+        .graph-container { margin: 30px 0; padding: 20px; border: 1px solid var(--light-blue); border-radius: 8px; background: #fafcff; }
+        .bar-row { display: flex; align-items: center; margin-bottom: 12px; }
+        .bar-label { width: 120px; font-weight: bold; color: var(--primary-blue); font-size: 1rem; }
+        .bar-track { flex-grow: 1; background-color: var(--light-blue); height: 25px; border-radius: 12px; overflow: hidden; position: relative; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, var(--secondary-blue), var(--accent-blue)); display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: var(--white); font-weight: bold; font-size: 0.85rem; }
+        .thai-text { font-family: 'Sarabun', 'Times New Roman', serif; font-style: italic; color: var(--accent-blue); }
+        .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin: 30px 0; }
+        .flip-card { background-color: transparent; width: 100%; height: 220px; perspective: 1000px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; border-radius: 12px; box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        .flip-card-front { background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); color: var(--white); border: 2px solid var(--primary-blue); }
+        .flip-card-front h3 { color: var(--white); border: none; font-size: 2.5rem; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .flip-icon { margin-top: 15px; font-size: 0.9rem; opacity: 0.8; border: 1px solid rgba(255,255,255,0.5); padding: 5px 15px; border-radius: 20px; }
+        .flip-card-back { background-color: var(--white); color: var(--primary-blue); transform: rotateY(180deg); border: 2px solid var(--accent-blue); }
+        .card-eng { font-size: 1.1rem; font-weight: bold; margin-bottom: 10px; line-height: 1.2; }
+        .card-thai { font-size: 1.1rem; color: var(--secondary-blue); font-family: 'Sarabun', 'Times New Roman', serif; }
+        .table-container { overflow-x: auto; margin: 20px 0; border-radius: 8px; box-shadow: 0 0 15px rgba(0, 51, 102, 0.1); }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 1.05rem; }
+        th, td { padding: 12px 15px; border: 1px solid var(--light-blue); }
+        th { background-color: var(--primary-blue); color: var(--white); font-weight: bold; }
+        tr:nth-child(even) { background-color: var(--light-blue); }
+        .quiz-container { background-color: var(--light-blue); padding: 25px; border-radius: 8px; border-left: 5px solid var(--primary-blue); }
+        .question { margin-bottom: 20px; } .question p { font-weight: bold; font-size: 1.15rem; margin-bottom: 10px; color: var(--primary-blue); }
+        input[type="text"] { width: 100%; padding: 10px; font-family: 'Times New Roman', Times, serif; font-size: 1.1rem; border: 2px solid #ccc; border-radius: 4px; }
+        .btn { background-color: var(--primary-blue); color: var(--white); border: none; padding: 12px 25px; font-size: 1.1rem; font-family: 'Times New Roman', Times, serif; font-weight: bold; border-radius: 5px; cursor: pointer; width: 100%; margin-top: 15px; transition: background-color 0.3s; }
+        .btn:hover { background-color: var(--secondary-blue); }
+        #feedback { margin-top: 20px; padding: 15px; border-radius: 5px; font-weight: bold; text-align: center; font-size: 1.2rem; display: none; }
+        .feedback-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .feedback-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title">Mathematics: Interactive Flashcards</div>
+        <div class="timer-container">Reading Time Left: <span id="timer">10:00</span></div>
+    </header>
+
+    <div class="container">
+        <section>
+            <h1>Reading & Writing Large Numbers</h1>
+            <p class="intro-text">Interactive Flashcard Lesson (English ↔ Thai) / แบบฝึกหัดบัตรคำศัพท์</p>
+        </section>
+
+        <section>
+            <h2>1. Place-Value Benchmarks (หลักประจำตำแหน่ง)</h2>
+            <div class="graph-container">
+                <div class="bar-row"><div class="bar-label">1,000</div><div class="bar-track"><div class="bar-fill" style="width: 5%;">หนึ่งพัน</div></div></div>
+                <div class="bar-row"><div class="bar-label">10,000</div><div class="bar-track"><div class="bar-fill" style="width: 15%;">หนึ่งหมื่น</div></div></div>
+                <div class="bar-row"><div class="bar-label">100,000</div><div class="bar-track"><div class="bar-fill" style="width: 25%;">หนึ่งแสน</div></div></div>
+                <div class="bar-row"><div class="bar-label">1,000,000</div><div class="bar-track"><div class="bar-fill" style="width: 40%;">หนึ่งล้าน</div></div></div>
+                <div class="bar-row"><div class="bar-label">10,000,000</div><div class="bar-track"><div class="bar-fill" style="width: 55%;">สิบล้าน</div></div></div>
+                <div class="bar-row"><div class="bar-label">100,000,000</div><div class="bar-track"><div class="bar-fill" style="width: 75%;">หนึ่งร้อยล้าน</div></div></div>
+                <div class="bar-row"><div class="bar-label">1,000,000,000</div><div class="bar-track"><div class="bar-fill" style="width: 100%;">หนึ่งพันล้าน (Billion!)</div></div></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Interactive Number Translation Cards</h2>
+            <p><strong>Instructions:</strong> Click or tap on each blue card to flip it over.</p>
+            <div class="flashcard-grid">
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front"><h3>123,456</h3><div class="flip-icon">Tap to Flip ↻</div></div><div class="flip-card-back"><div class="card-eng">one hundred twenty-three thousand, four hundred fifty-six</div><div class="card-thai">หนึ่งแสนสองหมื่นสามพันสี่ร้อยห้าสิบหก</div></div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front"><h3>5,283,164</h3><div class="flip-icon">Tap to Flip ↻</div></div><div class="flip-card-back"><div class="card-eng">five million, two hundred eighty-three thousand, one hundred sixty-four</div><div class="card-thai">ห้าล้านสองแสนแปดหมื่นสามพันหนึ่งร้อยหกสิบสี่</div></div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front"><h3>47,236,158</h3><div class="flip-icon">Tap to Flip ↻</div></div><div class="flip-card-back"><div class="card-eng">forty-seven million, two hundred thirty-six thousand, one hundred fifty-eight</div><div class="card-thai">สี่สิบเจ็ดล้านสองแสนสามหมื่นหกพันหนึ่งร้อยห้าสิบแปด</div></div></div></div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front"><h3>999,999,999</h3><div class="flip-icon">Tap to Flip ↻</div></div><div class="flip-card-back"><div class="card-eng">nine hundred ninety-nine million, nine hundred ninety-nine thousand, nine hundred ninety-nine</div><div class="card-thai">เก้าร้อยเก้าสิบเก้าล้านเก้าแสนเก้าหมื่นเก้าพันเก้าร้อยเก้าสิบเก้า</div></div></div></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Academic Vocabulary</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                <div class="table-container" style="flex: 1; min-width: 300px;">
+                    <table>
+                        <thead><tr><th>Math Concept</th><th>Definition</th><th>Thai (คำศัพท์)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Digit</td><td>A symbol 0–9</td><td class="thai-text">ตัวเลข / หลัก</td></tr>
+                            <tr><td>Standard form</td><td>Number in figures</td><td class="thai-text">รูปจำนวน</td></tr>
+                            <tr><td>Expanded form</td><td>Sum of place-value parts</td><td class="thai-text">รูปกระจาย</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-container" style="flex: 1; min-width: 300px;">
+                    <table>
+                        <thead><tr><th>Place Name (English)</th><th>Thai Equivalent</th></tr></thead>
+                        <tbody>
+                            <tr><td>Thousands</td><td class="thai-text">พัน (หลักพัน)</td></tr>
+                            <tr><td>Millions</td><td class="thai-text">ล้าน (หลักล้าน)</td></tr>
+                            <tr><td>Billions</td><td class="thai-text">พันล้าน (หลักพันล้าน)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Knowledge Assessment (Exit Ticket)</h2>
+            <div class="quiz-container">
+                <form id="assessmentForm">
+                    <div class="question"><p>Q1: Look at the vocabulary table. What is the English term for <strong>"รูปกระจาย"</strong>?</p><input type="text" id="q1" placeholder="Type the English term..." required></div>
+                    <div class="question"><p>Q2: What number is represented by <strong>"เก้าร้อยเก้าสิบเก้าล้าน..."</strong>? (Hint: check the flashcards!)</p><input type="text" id="q2" placeholder="Write the number in digits (e.g., 1,000,000)" required></div>
+                    <button type="button" class="btn" onclick="checkAnswers()">Submit Assessment</button>
+                </form>
+                <div id="feedback"></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let totalSeconds = 10 * 60; const timerDisplay = document.getElementById('timer');
+        const countdown = setInterval(() => {
+            if (totalSeconds <= 0) { clearInterval(countdown); timerDisplay.innerHTML = "00:00 (Time's Up!)"; timerDisplay.style.color = "#ff4d4d"; return; }
+            totalSeconds--; let minutes = Math.floor(totalSeconds / 60); let seconds = totalSeconds % 60;
+            timerDisplay.innerHTML = `${minutes < 10 ? "0" + minutes : minutes}:${seconds < 10 ? "0" + seconds : seconds}`;
+            if(totalSeconds < 60) timerDisplay.style.color = "#ff9900"; 
+        }, 1000);
+
+        function checkAnswers() {
+            const q1 = document.getElementById('q1').value.trim().toLowerCase();
+            const q2 = document.getElementById('q2').value.replace(/,/g, '').trim(); 
+            const feedbackBox = document.getElementById('feedback');
+            let score = 0; let errors = [];
+
+            if (q1 === "expanded form" || q1 === "expanded") score++; else errors.push("Q1: Incorrect. 'รูปกระจาย' means breaking the number apart by place value.");
+            if (q2 === "999999999") score++; else errors.push("Q2: Incorrect. Find the flashcard that has nine nines in it.");
+
+            feedbackBox.style.display = "block";
+            if (score === 2) { feedbackBox.className = "feedback-success"; feedbackBox.innerHTML = "🌟 Fantastic! 2/2 correct. You are a bilingual math genius! 🌟"; } 
+            else { feedbackBox.className = "feedback-error"; feedbackBox.innerHTML = `You got ${score}/2 correct. Let's review:<br> <span style="font-size:0.95rem; font-weight:normal; display:inline-block; margin-top:10px; text-align:left;">${errors.join('<br><br>')}</span>`; }
+        }
+    </script>
+</body>
+</html>
